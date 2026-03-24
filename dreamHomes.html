@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DreamHomes Real Estate</title>
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f9;
+      color: #222;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      background: white;
+      padding: 16px 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .dropdown-content {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1a73e8;
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: #333;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* HERO */
+    .hero {
+      height: 60vh;
+      background: url('https://images.unsplash.com/photo-1572120360610-d971b9d7767c?q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      color: white;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 20px;
+      padding: 10px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      background: #1a73e8;
+      border-radius: 6px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* LISTINGS */
+    .listings {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .listings h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card .info {
+      padding: 16px;
+    }
+
+    .card .info h3 {
+      margin-bottom: 8px;
+    }
+
+    .card .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1a73e8;
+      margin: 8px 0;
+    }
+
+    .card .details {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-top: 6px;
+    }
+
+    .view-btn {
+      display: block;
+      margin-top: 10px;
+      background: #111;
+      padding: 10px;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .about p {
+      line-height: 1.6;
+      color: #555;
+    }
+
+    /* CONTACT */
+    .contact {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    .contact h2 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    .contact-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .contact-box p {
+      margin-bottom: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 60px;
+      background: #1a73e8;
+      color: white;
+      padding: 24px;
+      text-align: center;
+    }
+
+    @media (min-width:320px) and (max-width:426px) {
+      .dropdown-content {
+        height: 100%;
+        width: 200px;
+        position: fixed;
+        z-index: 1;
+        left: -100%;
+        overflow-x: hidden;
+        margin-top: 50px;
+        padding-top: 20px;
+        transition: 1s;
+      }
+
+      .dropdown-content.menu_change {
+        left: 0;
+        background-color: white;
+        width: 100%;
+      }
+
+      .dropdown-content a {
+        padding: 6px 8px 6px 16px;
+        padding-left: 10px;
+        text-decoration: none;
+        font-size: 15px;
+        color: #000000;
+        display: block;
+        border: none;
+        width: 100%;
+        text-align: left;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .dropdown-content a:hover {
+        color: #000000;
+      }
+
+      .dropdown:hover .dropdown-content {
+        display: block;
+      }
+
+      .dropdown:hover {
+        color: #000000;
+      }
+
+      .menu-bar {
+        display: inline-block;
+        cursor: pointer;
+      }
+
+      .menu-bar:hover div {
+        background-color: #000000;
+      }
+
+      .bar1,
+      .bar2,
+      .bar3 {
+        width: 15px;
+        height: 2px;
+        background-color: #000000;
+        margin: 3px 0;
+        transition: 0.4s;
+      }
+
+
+      .change .bar1 {
+        -webkit-transform: rotate(-45deg) translate(-3px, 3.5px);
+        transform: rotate(-45deg) translate(-3px, 3.5px);
+      }
+
+      .change .bar2 {
+        opacity: 0;
+      }
+
+      .change .bar3 {
+        -webkit-transform: rotate(45deg) translate(-3px, -4.5px);
+        transform: rotate(45deg) translate(-3px, -4.5px);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="menu-bar">
+      <div class="bar1"></div>
+      <div class="bar2"></div>
+      <div class="bar3"></div>
+    </div>
+
+    <div class="dropdown-content">
+      <a href="#" class="logo">DreamHomes</a>
+      <nav>
+        <a href="#listings">Listings</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Find Your Dream Home</h1>
+      <p>Luxury • Comfort • Modern Living</p>
+      <a class="btn" href="#listings">Browse Listings</a>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section id="listings" class="listings">
+    <h2>Featured Properties</h2>
+
+    <div class="grid">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80" alt="Modern Family Home">
+        <div class="info">
+          <h3>Modern Family Home</h3>
+          <p class="price">$420,000</p>
+          <p class="details">4 Bed • 3 Bath • 2,800 sqft</p>
+          <a class="view-btn" href="#contact">View Details</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80" alt="Luxury Villa">
+        <div class="info">
+          <h3>Luxury Villa</h3>
+          <p class="price">$1,250,000</p>
+          <p class="details">6 Bed • 5 Bath • Pool & Garden</p>
+          <a class="view-btn" href="#contact">View Details</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?q=80" alt="Penthouse">
+        <div class="info">
+          <h3>Penthouse Suite</h3>
+          <p class="price">$850,000</p>
+          <p class="details">3 Bed • 3 Bath • City View</p>
+          <a class="view-btn" href="#contact">View Details</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471?q=80" alt="Suburban Home">
+        <div class="info">
+          <h3>Cozy Suburban Home</h3>
+          <p class="price">$310,000</p>
+          <p class="details">3 Bed • 2 Bath • Garage</p>
+          <a class="view-btn" href="#contact">View Details</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <h2>About Us</h2>
+    <p>
+      DreamHomes Real Estate has been connecting families with beautiful homes for over 15 years.
+      Our mission is to make the buying and selling process smooth, transparent, and stress-free.
+      Whether you're looking for a starter home or a luxury villa, we’re here to help.
+    </p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2>Contact Us</h2>
+
+    <div class="contact-box">
+      <p><strong>Phone:</strong> +233 26 541 4985</p>
+      <p><strong>Email:</strong> info@dreamhomes.com</p>
+      <p><strong>Office:</strong> 555 Real Estate Blvd, Miami, FL</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 DreamHomes Real Estate — All Rights Reserved.
+  </footer>
+
+  <script>
+    let x = document.querySelector('.menu-bar');
+    let menu = document.querySelector('.dropdown-content');
+
+    x.onclick = function () {
+      this.classList.toggle("change");
+      menu.classList.toggle("menu_change");
+    }
+  </script>
+</body>
+
+</html>
